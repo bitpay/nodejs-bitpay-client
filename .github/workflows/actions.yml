@@ -9,6 +9,9 @@ on:
     branches-ignore:
       - 'master'
 
+permissions:
+  contents: read
+
 jobs:
   prettier:
     runs-on: ubuntu-latest

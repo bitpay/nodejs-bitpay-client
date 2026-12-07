@@ -15,8 +15,14 @@ on:
         description: 'Release overview (will be placed at top of notes)'
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   release:
+    permissions:
+      contents: write
+      pull-requests: read
     name: Create tag and release
     runs-on: ubuntu-latest
     outputs:
