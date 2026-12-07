@@ -80,5 +80,11 @@
     "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "rimraf": {
+      "minimatch": "11.0.10"
+    }
   }
 }
