@@ -83,8 +83,12 @@
   },
   "overrides": {
     "cross-spawn": "7.1.2",
-    "rimraf": {
-      "minimatch": "11.0.10"
+    "glob": {
+      ".": "15.0.9",
+      "minimatch": "11.0.21"
+    },
+    "test-exclude": {
+      "minimatch": "11.0.21"
     }
   }
 }
