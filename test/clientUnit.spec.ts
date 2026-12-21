@@ -17,6 +17,7 @@ import { Item } from '../src/Model/Bill/Item';
 import { Buyer } from '../src/Model/Invoice/Buyer';
 import { InvoiceBuyerProvidedInfo } from '../src/Model/Invoice/InvoiceBuyerProvidedInfo';
 import { Refund } from '../src/Model/Invoice/Refund';
+import { PrivateKey } from '../src/PrivateKey';
 import { TokenContainer } from '../src/TokenContainer';
 import { GuidGenerator } from '../src/util/GuidGenerator';
 import * as cancelInvoiceSuccessResponseMock from './json/cancelInvoiceSuccessResponse.json';
@@ -180,6 +181,21 @@ describe('BitPaySDK.Client', () => {
       throw new Error('Missing/wrong token');
     }
   }
+
+  describe('Private key quotes', () => {
+    it('should remove every double quote from a private key value', () => {
+      const privateKey = new PrivateKey('"9ee267c293e74c12bf4035746834ad4f5690d546d7d10e15c92fc83043552186"');
+      expect(privateKey.getValue()).toBe('9ee267c293e74c12bf4035746834ad4f5690d546d7d10e15c92fc83043552186');
+    });
+
+    it('should load the same key from a config file when the private key has quotes', async () => {
+      const identityOf = (client: Client) => (client as any)['bitPayClient']['identity'];
+      const quoted = Client.createClientByConfig(__dirname + '/BitPayUnitQuotedKey.config.json');
+      const plain = Client.createClientByConfig(__dirname + '/BitPayUnit.config.json');
+
+      expect(identityOf(quoted)).toBe(identityOf(plain));
+    });
+  });
 
   describe('Init application', () => {
     it('should create POS client', async () => {
