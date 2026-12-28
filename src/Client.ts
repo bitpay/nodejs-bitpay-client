@@ -738,8 +738,8 @@ export class Client {
   }
 
   private getEcKeyByConfig(envConfig: Record<string, any>) {
-    const privateKeyPath = envConfig['PrivateKeyPath'].toString().replace('"', '');
-    const keyHex = envConfig['PrivateKey'].toString().replace('"', '');
+    const privateKeyPath = envConfig['PrivateKeyPath'].toString().replace(/"/g, '');
+    const keyHex = envConfig['PrivateKey'].toString().replace(/"/g, '');
 
     if (fs.existsSync(privateKeyPath)) {
       return this.keyUtils.load_keypair(fs.readFileSync(privateKeyPath).toString());

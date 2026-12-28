@@ -2,7 +2,7 @@ export class PrivateKey {
   private readonly value: string;
 
   constructor(value: string) {
-    value = value.replace('"', '');
+    value = value.replace(/"/g, '');
     this.value = value;
   }
 
