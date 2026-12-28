@@ -197,6 +197,28 @@ describe('BitPaySDK.Client', () => {
     });
   });
 
+  describe('Signature headers', () => {
+    it.each(['get', 'post'] as const)('should not sign an unsigned %s after a signed request', async (method) => {
+      const requests: Request[] = [];
+      server.use(
+        http.all(host + '/signature-test', ({ request }) => {
+          requests.push(request);
+          return new Response(JSON.stringify({ data: {} }));
+        })
+      );
+      const ecKey = keyUtils.load_keypair('2f72ed3291b536aa43d750829875f5a742a0f1095b8ad529944cbc0bd498693f');
+      const bitPayClient = new BitPayClient(host + '/', ecKey, 'someIdentity');
+
+      await bitPayClient.get('signature-test', null, true);
+      await bitPayClient[method]('signature-test', null, false);
+
+      expect(requests).toHaveLength(2);
+      validateSignatureRequest(requests[0]);
+      expect(requests[1].headers.has('x-signature')).toBe(false);
+      expect(requests[1].headers.has('x-identity')).toBe(false);
+    });
+  });
+
   describe('Init application', () => {
     it('should create POS client', async () => {
       const posTokenValue = 'posToken';
