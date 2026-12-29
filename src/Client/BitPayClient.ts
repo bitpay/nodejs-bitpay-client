@@ -211,16 +211,19 @@ export class BitPayClient {
       throw new Error();
     }
 
+    // Copy the headers, so the signature is not kept for the next requests.
+    const signedHeaders = { ...headers };
+
     try {
-      headers['X-Signature'] = this.keyUtils.sign(fullUrl, this.ecKey);
+      signedHeaders['X-Signature'] = this.keyUtils.sign(fullUrl, this.ecKey);
     } catch (e: any) {
       BitPayExceptionProvider.throwGenericExceptionWithMessage('Wrong ecKey. ' + e.message);
     }
 
     if (this.identity !== null) {
-      headers['X-Identity'] = this.identity;
+      signedHeaders['X-Identity'] = this.identity;
     }
 
-    return headers;
+    return signedHeaders;
   }
 }
