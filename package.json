@@ -1,6 +1,6 @@
 {
   "name": "bitpay-sdk",
-  "version": "8.1.1",
+  "version": "8.1.2",
   "description": "Complete version of the NodeJS library for the new cryptographically secure BitPay API",
   "engines": {
     "node": ">=20.0.0 <27.0.0"
